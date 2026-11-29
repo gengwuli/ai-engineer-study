@@ -3,7 +3,7 @@ window.AI_MODULES.push({
   icon: '📚',
   title: '模块 3 · Prompt 工程与企业级 RAG 全栈',
   desc: '配原书 RAG 彩图 + 彩色架构 SVG + 思维导图：彻底讲透切片、BM25、HNSW、RRF、Rerank、语义缓存权衡与评估',
-  tags: ['原书彩图+SVG', '面试第一高频', '带具体数字例子'],
+  tags: ['2张原生SVG图解', '面试第一高频', '带具体数字例子'],
   mindmap: {
     root: 'Prompt 与企业级 RAG 全栈',
     branches: [
@@ -50,9 +50,28 @@ window.AI_MODULES.push({
           加了 RAG = <b>先翻资料柜找出最相关的 3 页纸，拍在模型面前说“只准根据这 3 页答，并标出页码”</b>！
         </div>
 
-        <div class="fig-box">
-          <img src="./images/fig_rag_overview.jpg" alt="原书 RAG 原理图解" loading="lazy" />
-          <div class="fig-cap">📌 原书第 8 章（点击放大）：RAG 从文档检索到上下文注入大模型的直观图解。</div>
+        <h3>离线建库（准备开卷参考书）</h3>
+        <div class="svg-box">
+          <svg viewBox="0 0 680 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="26" width="116" height="58" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.6"/>
+            <text x="68" y="52" fill="#e2e8f0" font-size="11.5" text-anchor="middle" font-weight="bold">原始文档</text>
+            <text x="68" y="70" fill="#94a3b8" font-size="10" text-anchor="middle">PDF / MD / 表格</text>
+            <path d="M126 55 L154 55" stroke="#38bdf8" stroke-width="2"/>
+
+            <rect x="154" y="26" width="136" height="58" rx="10" fill="#0f2942" stroke="#38bdf8" stroke-width="1.6"/>
+            <text x="222" y="52" fill="#38bdf8" font-size="11.5" text-anchor="middle" font-weight="bold">语义切片 Chunk</text>
+            <text x="222" y="70" fill="#cbd5e1" font-size="10" text-anchor="middle">500字 + 15% 重叠</text>
+            <path d="M290 55 L318 55" stroke="#a78bfa" stroke-width="2"/>
+
+            <rect x="318" y="26" width="144" height="58" rx="10" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
+            <text x="390" y="52" fill="#c4b5fd" font-size="11.5" text-anchor="middle" font-weight="bold">Embedding 向量化</text>
+            <text x="390" y="70" fill="#cbd5e1" font-size="10" text-anchor="middle">语义相近 → 坐标靠近</text>
+            <path d="M462 55 L490 55" stroke="#34d399" stroke-width="2"/>
+
+            <rect x="490" y="20" width="178" height="70" rx="10" fill="#0f2f24" stroke="#34d399" stroke-width="2"/>
+            <text x="579" y="48" fill="#34d399" font-size="11.5" text-anchor="middle" font-weight="bold">双路索引入库</text>
+            <text x="579" y="70" fill="#e2e8f0" font-size="10" text-anchor="middle">向量库(HNSW) + 倒排(BM25)</text>
+          </svg>
         </div>
 
         <h3>企业级混合检索 RAG 完整架构（彩色流程图）</h3>

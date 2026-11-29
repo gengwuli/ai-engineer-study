@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ai-engineer-study-v2';
+const CACHE_NAME = 'ai-engineer-study-v3';
 const ASSETS = [
   './',
   './index.html',

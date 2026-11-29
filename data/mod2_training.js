@@ -2,8 +2,8 @@ window.AI_MODULES.push({
   id: 'mod2',
   icon: '🏋️',
   title: '模块 2 · 模型训练、SFT/QLoRA、RL 对齐与分布式训练',
-  desc: '配原书 5 张高清彩图 + 思维导图：大白话讲透训练循环、SFT vs RL、LoRA/QLoRA、DPO、DeepSeek-R1 与 3D 并行',
-  tags: ['原书5张彩图', 'DeepSeek-R1', '显存账本'],
+  desc: '配 6 张原生高清 SVG 图解 + 思维导图：大白话讲透训练循环、SFT vs RL、LoRA/QLoRA、DPO、DeepSeek-R1 与 3D 并行',
+  tags: ['6张原生SVG图解', 'DeepSeek-R1', '显存账本'],
   mindmap: {
     root: '大模型训练与对齐全栈',
     branches: [
@@ -17,8 +17,8 @@ window.AI_MODULES.push({
     {
       id: 'm2_t1',
       title: '模型训练底层原理 + 三步走（Pre-training → SFT → RL）',
-      subtitle: '用“蒙眼学射箭”和“培养医生”彻底秒懂训练与 SFT/RL 区别',
-      source: '《图解大模型》第 12 章（含原书图 12-3）',
+      subtitle: '用“蒙眼学射箭”和原生三步走图解秒懂训练与 SFT/RL 区别',
+      source: '核心原理原创图解（对齐《图解大模型》第 12 章）',
       readMin: 6,
       html: `
         <div class="analogy-box">
@@ -30,9 +30,28 @@ window.AI_MODULES.push({
           4. <b>优化器更新</b>：真正把旋钮拧一小格（步长=学习率）。重复几百万次就变聪明了！
         </div>
 
-        <div class="fig-box">
-          <img src="./images/fig_3steps_train.jpg" alt="LLM 训练三步走图解" loading="lazy" />
-          <div class="fig-cap">📌 原书图 12-3（点击放大）：从未训练架构 → 预训练基座模型 → 监督微调（SFT）→ 偏好调优（RL 对齐）。</div>
+        <div class="svg-box">
+          <svg viewBox="0 0 680 165" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="20" width="198" height="125" rx="12" fill="#0f2942" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="109" y="46" fill="#38bdf8" font-size="12.5" text-anchor="middle" font-weight="bold">① 预训练 Pre-training</text>
+            <text x="109" y="70" fill="#e2e8f0" font-size="10.5" text-anchor="middle">万亿字无标注互联网文本</text>
+            <text x="109" y="92" fill="#cbd5e1" font-size="10" text-anchor="middle">任务：文字接龙猜下个词</text>
+            <text x="109" y="122" fill="#fbbf24" font-size="10.5" text-anchor="middle">→ 产出：基座模型(懂知识)</text>
+            <path d="M208 82 L240 82" stroke="#38bdf8" stroke-width="2.2"/>
+
+            <rect x="240" y="20" width="198" height="125" rx="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.8"/>
+            <text x="339" y="46" fill="#c4b5fd" font-size="12.5" text-anchor="middle" font-weight="bold">② 监督微调 SFT</text>
+            <text x="339" y="70" fill="#e2e8f0" font-size="10.5" text-anchor="middle">数万条高质量问答示范</text>
+            <text x="339" y="92" fill="#cbd5e1" font-size="10" text-anchor="middle">任务：照着标准答案模仿</text>
+            <text x="339" y="122" fill="#c4b5fd" font-size="10.5" text-anchor="middle">→ 产出：对话模型(保下限)</text>
+            <path d="M438 82 L470 82" stroke="#a78bfa" stroke-width="2.2"/>
+
+            <rect x="470" y="20" width="198" height="125" rx="12" fill="#0f2f24" stroke="#34d399" stroke-width="2"/>
+            <text x="569" y="46" fill="#34d399" font-size="12.5" text-anchor="middle" font-weight="bold">③ 强化学习对齐 RL</text>
+            <text x="569" y="70" fill="#e2e8f0" font-size="10.5" text-anchor="middle">好/差偏好对 或 规则验算</text>
+            <text x="569" y="92" fill="#cbd5e1" font-size="10" text-anchor="middle">任务：靠奖惩试错探索</text>
+            <text x="569" y="122" fill="#34d399" font-size="10.5" text-anchor="middle">→ 产出：旗舰模型(拔上限)</text>
+          </svg>
         </div>
 
         <h3>面试 Top 5 高频题：SFT 和 RL 的本质区别？</h3>
@@ -47,9 +66,9 @@ window.AI_MODULES.push({
     },
     {
       id: 'm2_t2',
-      title: 'LoRA 与 QLoRA 图解 + 7B 模型显存账本（面试手算题）',
+      title: 'LoRA 与 QLoRA 原生图解 + 7B 模型显存账本（面试手算题）',
       subtitle: '为什么 80G A100 都装不下 7B 全量训练？QLoRA 怎么用 24G 卡搞定？',
-      source: '《图解大模型》第 12 章（含原书图 12-13 & 12-17）+《AI Engineering》Ch7',
+      source: '核心原理原创图解（对齐《图解大模型》+《AI Engineering》Ch7）',
       readMin: 6,
       html: `
         <div class="analogy-box">
@@ -58,14 +77,37 @@ window.AI_MODULES.push({
           <b>LoRA</b> 把原书（权重 W）封膜冻住不动，只在旁边贴两张极薄的便利贴（低秩矩阵 A 和 B，参数量不到 1%），只训练这两张便利贴！训练完还能把 <code>W + BA</code> 合并，<b>推理速度 0 损耗</b>！
         </div>
 
-        <div class="fig-box">
-          <img src="./images/fig_lora.jpg" alt="LoRA 低秩分解图解" loading="lazy" />
-          <div class="fig-cap">📌 原书图 12-12/12-13（点击放大）：把 1.5 亿参数的大权重矩阵拆成两个极小的低秩矩阵 A 和 B。</div>
-        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="72" width="84" height="52" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="56" y="102" fill="#e2e8f0" font-size="12" text-anchor="middle" font-weight="bold">输入 x</text>
+            <path d="M98 98 L140 52 M98 98 L140 144" stroke="#94a3b8" stroke-width="1.8"/>
 
-        <div class="fig-box">
-          <img src="./images/fig_qlora.jpg" alt="QLoRA 4-bit 分布感知分块量化图解" loading="lazy" />
-          <div class="fig-cap">📌 原书图 12-17/12-18（点击放大）：QLoRA 用 4-bit NF4 分块量化压缩冻结的基座权重，单张消费级 24G 显卡也能微调！</div>
+            <!-- Frozen W -->
+            <rect x="140" y="18" width="230" height="68" rx="10" fill="#0f2942" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="255" y="45" fill="#38bdf8" font-size="12" text-anchor="middle" font-weight="bold">❄️ 冻结原始大权重 W (d × d)</text>
+            <text x="255" y="68" fill="#cbd5e1" font-size="10" text-anchor="middle">QLoRA：把 W 压成 4-bit NF4 装进单卡！</text>
+
+            <!-- Trainable A & B -->
+            <rect x="140" y="114" width="104" height="62" rx="9" fill="#2d2009" stroke="#fbbf24" stroke-width="2"/>
+            <text x="192" y="140" fill="#fbbf24" font-size="11.5" text-anchor="middle" font-weight="bold">🔥 矩阵 A</text>
+            <text x="192" y="160" fill="#e2e8f0" font-size="10" text-anchor="middle">(d × r, r=16)</text>
+            <path d="M244 145 L266 145" stroke="#fbbf24" stroke-width="2"/>
+            <rect x="266" y="114" width="104" height="62" rx="9" fill="#2d2009" stroke="#fbbf24" stroke-width="2"/>
+            <text x="318" y="140" fill="#fbbf24" font-size="11.5" text-anchor="middle" font-weight="bold">🔥 矩阵 B</text>
+            <text x="318" y="160" fill="#e2e8f0" font-size="10" text-anchor="middle">(r × d, 零初始化)</text>
+
+            <path d="M370 52 L426 98 M370 145 L426 98" stroke="#34d399" stroke-width="2"/>
+            <circle cx="442" cy="98" r="18" fill="#0f2f24" stroke="#34d399" stroke-width="2"/>
+            <text x="442" y="104" fill="#34d399" font-size="18" text-anchor="middle" font-weight="bold">+</text>
+            <path d="M460 98 L494 98" stroke="#34d399" stroke-width="2"/>
+
+            <rect x="494" y="48" width="174" height="100" rx="10" fill="#0f2f24" stroke="#34d399" stroke-width="2"/>
+            <text x="581" y="76" fill="#34d399" font-size="12" text-anchor="middle" font-weight="bold">输出 (W + B·A) x</text>
+            <text x="581" y="100" fill="#e2e8f0" font-size="10" text-anchor="middle">• 仅训 &lt;1% 参数，省显存防遗忘</text>
+            <text x="581" y="122" fill="#e2e8f0" font-size="10" text-anchor="middle">• 上线直接合并 W' = W + BA</text>
+            <text x="581" y="140" fill="#fbbf24" font-size="10" text-anchor="middle">✅ 推理零额外延迟！</text>
+          </svg>
         </div>
 
         <h3>🔥 面试必考手算：7B 模型全量训练（FP16 + AdamW）要多少显存？</h3>
@@ -81,34 +123,71 @@ window.AI_MODULES.push({
     {
       id: 'm2_t3',
       title: '对齐与推理大跃迁：RLHF → DPO → DeepSeek-R1 (GRPO)',
-      subtitle: '配原书 3 张神图，彻底看懂 DPO 怎么省掉裁判模型、DeepSeek-R1 怎么顿悟',
-      source: '《图解大模型》第 12 章 + 附录 A（含原书图 12-32、A-3、A-9）',
+      subtitle: '配 2 张原生高清 SVG，彻底看懂 DPO 省掉裁判模型、DeepSeek-R1 怎么顿悟',
+      source: '核心原理原创图解（对齐《图解大模型》第 12 章 + 附录 A）',
       readMin: 7,
       html: `
-        <h3>1. 传统 RLHF（PPO）→ DPO（直接偏好优化）</h3>
-        <p>传统 RLHF 要先训练一个独立的“裁判模型（Reward Model）”，训练时同时在显存里养 4 个大模型，又贵又容易训崩。<b>DPO 直接把裁判模型砍了！</b>把待训练模型和冻结的参考模型（Reference Model）放一起对比，直接用数学公式拉高“好回答”的概率、压低“差回答”的概率。</p>
-        <div class="fig-box">
-          <img src="./images/fig_dpo.jpg" alt="DPO 无奖励模型对齐图解" loading="lazy" />
-          <div class="fig-cap">📌 原书图 12-32（点击放大）：DPO 直接对比可训练模型与冻结参考模型的词元概率偏移，省显存又稳定。</div>
+        <h3>1. DPO（直接偏好优化）：砍掉奖励模型！</h3>
+        <div class="svg-box">
+          <svg viewBox="0 0 680 175" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="42" width="150" height="90" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="87" y="68" fill="#e2e8f0" font-size="11.5" text-anchor="middle" font-weight="bold">偏好数据集</text>
+            <text x="87" y="92" fill="#34d399" font-size="10.5" text-anchor="middle">✅ 好回答 Chosen</text>
+            <text x="87" y="114" fill="#fb7185" font-size="10.5" text-anchor="middle">❌ 差回答 Rejected</text>
+
+            <path d="M162 87 L206 46 M162 87 L206 128" stroke="#94a3b8" stroke-width="1.8"/>
+
+            <rect x="206" y="18" width="186" height="56" rx="10" fill="#2d2009" stroke="#fbbf24" stroke-width="2"/>
+            <text x="299" y="42" fill="#fbbf24" font-size="12" text-anchor="middle" font-weight="bold">🔥 可训练模型 π_θ</text>
+            <text x="299" y="62" fill="#cbd5e1" font-size="10" text-anchor="middle">算出 Chosen / Rejected 概率</text>
+
+            <rect x="206" y="100" width="186" height="56" rx="10" fill="#0f2942" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="299" y="124" fill="#38bdf8" font-size="12" text-anchor="middle" font-weight="bold">❄️ 冻结参考模型 π_ref</text>
+            <text x="299" y="144" fill="#cbd5e1" font-size="10" text-anchor="middle">防止模型训偏/崩坏的锚点</text>
+
+            <path d="M392 46 L444 87 M392 128 L444 87" stroke="#34d399" stroke-width="2"/>
+            <rect x="444" y="34" width="224" height="106" rx="10" fill="#0f2f24" stroke="#34d399" stroke-width="2"/>
+            <text x="556" y="62" fill="#34d399" font-size="12" text-anchor="middle" font-weight="bold">DPO Loss 直接优化</text>
+            <text x="556" y="88" fill="#e2e8f0" font-size="10.5" text-anchor="middle">↑ 拉高好回答相对概率</text>
+            <text x="556" y="108" fill="#e2e8f0" font-size="10.5" text-anchor="middle">↓ 压低差回答相对概率</text>
+            <text x="556" y="130" fill="#fbbf24" font-size="10" text-anchor="middle">✅ 无需独立奖励模型，稳且省显存！</text>
+          </svg>
         </div>
 
-        <h3>2. DeepSeek-R1 震撼全球的秘密：纯 RL + 自动验算（GRPO）</h3>
-        <div class="fig-box">
-          <img src="./images/fig_r1_zero_rl.jpg" alt="DeepSeek-R1-Zero 自动验证 RL 图解" loading="lazy" />
-          <div class="fig-cap">📌 原书图 A-9/A-10（点击放大）：对数学/代码题一次生成多个解法，用编译器/答案规则自动验算对错，无需人工打分！</div>
-        </div>
-        <p><b>GRPO 算法</b>连 PPO 的 Critic 价值网络也砍了：同一道题生成 G 个答案，拿组内平均分当及格线，高于平均分就强化、低于平均分就抑制。结果模型自己摸索出了“先打草稿、写长思维链、发现算错自己重算”的<b>顿悟时刻（Aha Moment）</b>！</p>
+        <h3>2. DeepSeek-R1 震撼全球的秘密：GRPO + 完整四步训练链路</h3>
+        <div class="svg-box">
+          <svg viewBox="0 0 680 215" xmlns="http://www.w3.org/2000/svg">
+            <!-- Top: GRPO -->
+            <rect x="12" y="10" width="656" height="86" rx="10" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
+            <text x="340" y="32" fill="#c4b5fd" font-size="12" text-anchor="middle" font-weight="bold">GRPO 强化学习核心（砍掉 PPO Critic 价值网络，靠规则自动验算）</text>
+            <text x="340" y="56" fill="#e2e8f0" font-size="10.8" text-anchor="middle">数学/代码题 → 一次采样 G 个解法 [o₁, o₂, ..., o_G] → 规则/编译器自动判对错打分</text>
+            <text x="340" y="78" fill="#34d399" font-size="10.8" text-anchor="middle">高于组内平均分 → 强化！低于平均分 → 抑制！⇒ 模型自发涌现长思维链与自我反思（Aha Moment）</text>
 
-        <div class="fig-box">
-          <img src="./images/fig_deepseek_r1.jpg" alt="DeepSeek-R1 完整 4 步训练总览" loading="lazy" />
-          <div class="fig-cap">📌 原书图 A-3（点击放大，强烈建议背下来！）：DeepSeek-R1 完整四步训练链路。</div>
+            <!-- Bottom: 4 steps -->
+            <rect x="12" y="114" width="150" height="86" rx="10" fill="#0f2942" stroke="#38bdf8" stroke-width="1.6"/>
+            <text x="87" y="138" fill="#38bdf8" font-size="11.5" text-anchor="middle" font-weight="bold">① 冷启动 SFT</text>
+            <text x="87" y="160" fill="#cbd5e1" font-size="9.8" text-anchor="middle">少量优质长思考数据</text>
+            <text x="87" y="180" fill="#94a3b8" font-size="9.5" text-anchor="middle">解决可读性与乱码</text>
+            <path d="M162 157 L180 157" stroke="#38bdf8" stroke-width="2"/>
+
+            <rect x="180" y="114" width="150" height="86" rx="10" fill="#2d2009" stroke="#fbbf24" stroke-width="1.6"/>
+            <text x="255" y="138" fill="#fbbf24" font-size="11.5" text-anchor="middle" font-weight="bold">② 推理导向 RL</text>
+            <text x="255" y="160" fill="#cbd5e1" font-size="9.8" text-anchor="middle">数学/代码大规模 GRPO</text>
+            <text x="255" y="180" fill="#94a3b8" font-size="9.5" text-anchor="middle">得到高智商临时模型</text>
+            <path d="M330 157 L348 157" stroke="#fbbf24" stroke-width="2"/>
+
+            <rect x="348" y="114" width="150" height="86" rx="10" fill="#2b1224" stroke="#fb7185" stroke-width="1.6"/>
+            <text x="423" y="138" fill="#fb7185" font-size="11.5" text-anchor="middle" font-weight="bold">③ 造数据 + SFT</text>
+            <text x="423" y="160" fill="#cbd5e1" font-size="9.8" text-anchor="middle">临时模型生成推理数据</text>
+            <text x="423" y="180" fill="#94a3b8" font-size="9.5" text-anchor="middle">+ 通用写作/翻译数据</text>
+            <path d="M498 157 L516 157" stroke="#fb7185" stroke-width="2"/>
+
+            <rect x="516" y="114" width="152" height="86" rx="10" fill="#0f2f24" stroke="#34d399" stroke-width="2"/>
+            <text x="592" y="138" fill="#34d399" font-size="11.5" text-anchor="middle" font-weight="bold">④ 全场景通用 RL</text>
+            <text x="592" y="160" fill="#cbd5e1" font-size="9.8" text-anchor="middle">规则奖励 + 人类偏好</text>
+            <text x="592" y="180" fill="#34d399" font-size="10" text-anchor="middle" font-weight="bold">⇒ 最终 DeepSeek-R1</text>
+          </svg>
         </div>
-        <ol>
-          <li><b>冷启动 SFT</b>：喂几千条人工整理的高质量长思考范例（解决纯 RL 输出中英夹杂、乱码问题）；</li>
-          <li><b>推理导向 RL</b>：对数学/代码/逻辑题跑大规模 GRPO，拉满智商得到临时推理模型；</li>
-          <li><b>拒绝采样 + 新一轮 SFT</b>：用这个高智商临时模型自己批量生成高质量推理数据，混入通用写作/翻译数据重做 SFT；</li>
-          <li><b>全场景通用 RL</b>：数学代码继续用规则奖励，日常对话用人类偏好奖励 → 得到最终全能的 <b>DeepSeek-R1</b>！</li>
-        </ol>
       `
     },
     {
@@ -122,7 +201,7 @@ window.AI_MODULES.push({
           <div class="ab-label">💡 10 秒类比：包 10 万个饺子怎么分给 8 个厨师？</div>
           • <b>DP（数据并行）</b>：8 个厨师每人发一套完整工具，每人包 1/8 的馅，包完互相交流经验（All-Reduce 同步梯度）；<br/>
           • <b>ZeRO / FSDP</b>：发现每人备一套完整工具太占厨房（显存），改成共用工具柜，谁用到擀面杖临时借一下用完放回；<br/>
-          • <b>PP（流水线并行）</b>：流水线分工——1号和面、2号擀皮、3号包馅、4号煮饺子（适合跨机房/跨机器）；<br/>
+          • <b>PP（流水线并行）</b>：流水线分工——1号和面、2号擀皮、3号包馅、4号煮饺子（适合跨机器）；<br/>
           • <b>TP（张量并行）</b>：一个巨型大饺子 1 个人抬不动，8 个人围一圈同时合力包这一个（沟通极频繁，必须站在同一张桌子旁 = 机内 NVLink！）。
         </div>
         <table class="mini-table">
