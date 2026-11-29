@@ -31,27 +31,27 @@ window.AI_MODULES.push({
         <h3>Agent 核心运行闭环（彩色架构图）</h3>
         <div class="svg-box">
           <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
-            <rect x="14" y="72" width="100" height="50" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
-            <text x="64" y="95" fill="#e2e8f0" font-size="12" text-anchor="middle" font-weight="bold">用户目标</text>
-            <text x="64" y="112" fill="#94a3b8" font-size="10" text-anchor="middle">(Goal)</text>
-            <path d="M114 97 L156 97" stroke="#38bdf8" stroke-width="2"/>
-            <rect x="156" y="55" width="160" height="84" rx="12" fill="#172554" stroke="#a78bfa" stroke-width="2"/>
-            <text x="236" y="82" fill="#c4b5fd" font-size="13" text-anchor="middle" font-weight="bold">LLM 规划大脑</text>
-            <text x="236" y="102" fill="#e2e8f0" font-size="10.5" text-anchor="middle">读取四层 Context + State</text>
-            <text x="236" y="120" fill="#94a3b8" font-size="10" text-anchor="middle">决定：调工具 or 结束输出</text>
-            <path d="M316 82 L370 82" stroke="#fbbf24" stroke-width="2"/>
-            <rect x="370" y="16" width="136" height="54" rx="10" fill="#2d2009" stroke="#fbbf24" stroke-width="1.8"/>
-            <text x="438" y="40" fill="#fbbf24" font-size="12" text-anchor="middle" font-weight="bold">Tools / MCP 工具</text>
-            <text x="438" y="58" fill="#cbd5e1" font-size="10" text-anchor="middle">校验 + 幂等 + 写审批</text>
-            <rect x="370" y="94" width="136" height="54" rx="10" fill="#0f2f24" stroke="#34d399" stroke-width="1.8"/>
-            <text x="438" y="118" fill="#34d399" font-size="12" text-anchor="middle" font-weight="bold">Workspace &amp; 记忆</text>
-            <text x="438" y="136" fill="#cbd5e1" font-size="10" text-anchor="middle">文件沙箱 + RAG + DB</text>
-            <path d="M506 43 L548 43 L548 186 L236 186 L236 139" stroke="#34d399" stroke-width="1.8" stroke-dasharray="5,3" fill="none"/>
-            <text x="392" y="178" fill="#34d399" font-size="11" text-anchor="middle">Observation 观察结果回传（触发压缩 / 重复检测 / max_steps 熔断）</text>
-            <path d="M506 121 L548 121" stroke="#34d399" stroke-width="1.8"/>
-            <rect x="564" y="68" width="102" height="54" rx="10" fill="#2b1224" stroke="#fb7185" stroke-width="1.8"/>
-            <text x="615" y="92" fill="#fb7185" font-size="12" text-anchor="middle" font-weight="bold">最终交付</text>
-            <text x="615" y="110" fill="#cbd5e1" font-size="10" text-anchor="middle">Stop Condition</text>
+            <rect x="14" y="72" width="100" height="50" rx="10" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="64" y="95" fill="#1e293b" font-size="12" text-anchor="middle" font-weight="bold">用户目标</text>
+            <text x="64" y="112" fill="#64748b" font-size="10" text-anchor="middle">(Goal)</text>
+            <path d="M114 97 L156 97" stroke="#0284c7" stroke-width="2"/>
+            <rect x="156" y="55" width="160" height="84" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+            <text x="236" y="82" fill="#7c3aed" font-size="13" text-anchor="middle" font-weight="bold">LLM 规划大脑</text>
+            <text x="236" y="102" fill="#1e293b" font-size="10.5" text-anchor="middle">读取四层 Context + State</text>
+            <text x="236" y="120" fill="#64748b" font-size="10" text-anchor="middle">决定：调工具 or 结束输出</text>
+            <path d="M316 82 L370 82" stroke="#d97706" stroke-width="2"/>
+            <rect x="370" y="16" width="136" height="54" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <text x="438" y="40" fill="#d97706" font-size="12" text-anchor="middle" font-weight="bold">Tools / MCP 工具</text>
+            <text x="438" y="58" fill="#334155" font-size="10" text-anchor="middle">校验 + 幂等 + 写审批</text>
+            <rect x="370" y="94" width="136" height="54" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+            <text x="438" y="118" fill="#059669" font-size="12" text-anchor="middle" font-weight="bold">Workspace &amp; 记忆</text>
+            <text x="438" y="136" fill="#334155" font-size="10" text-anchor="middle">文件沙箱 + RAG + DB</text>
+            <path d="M506 43 L548 43 L548 186 L236 186 L236 139" stroke="#059669" stroke-width="1.8" stroke-dasharray="5,3" fill="none"/>
+            <text x="392" y="178" fill="#059669" font-size="11" text-anchor="middle">Observation 观察结果回传（触发压缩 / 重复检测 / max_steps 熔断）</text>
+            <path d="M506 121 L548 121" stroke="#059669" stroke-width="1.8"/>
+            <rect x="564" y="68" width="102" height="54" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+            <text x="615" y="92" fill="#e11d48" font-size="12" text-anchor="middle" font-weight="bold">最终交付</text>
+            <text x="615" y="110" fill="#334155" font-size="10" text-anchor="middle">Stop Condition</text>
           </svg>
         </div>
 

@@ -44,18 +44,18 @@ window.AI_MODULES.push({
       html: `
         <div class="svg-box">
           <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="10" width="640" height="32" rx="8" fill="#2b1224" stroke="#fb7185" stroke-width="1.5"/>
-            <text x="340" y="31" fill="#fb7185" font-size="12" text-anchor="middle" font-weight="bold">1. 输入护栏 Input Guardrails（拦截 Prompt 注入 / 违禁词 / 脱敏手机号身份证 PII）</text>
-            <rect x="20" y="50" width="640" height="32" rx="8" fill="#2d2009" stroke="#fbbf24" stroke-width="1.5"/>
-            <text x="340" y="71" fill="#fbbf24" font-size="12" text-anchor="middle" font-weight="bold">2. AI 网关 &amp; 路由 Router（限流 / 计费 / 降级 / 简单题走小模型省 70% 钱）</text>
-            <rect x="20" y="90" width="640" height="32" rx="8" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="340" y="111" fill="#38bdf8" font-size="12" text-anchor="middle" font-weight="bold">3. 上下文增强 Context（RAG 混合检索 / 长期记忆 / Agent 工具调用）</text>
-            <rect x="20" y="130" width="640" height="32" rx="8" fill="#172554" stroke="#a78bfa" stroke-width="1.5"/>
-            <text x="340" y="151" fill="#c4b5fd" font-size="12" text-anchor="middle" font-weight="bold">4. 模型推理引擎 Inference（云 API / 自建 vLLM / SGLang PD 分离集群）</text>
-            <rect x="20" y="170" width="640" height="32" rx="8" fill="#2b1224" stroke="#fb7185" stroke-width="1.5"/>
-            <text x="340" y="191" fill="#fb7185" font-size="12" text-anchor="middle" font-weight="bold">5. 输出护栏 Output Guardrails（校验 JSON / 查幻觉 / 拦违规 → 失败自动重试或兜底）</text>
-            <rect x="20" y="210" width="640" height="32" rx="8" fill="#0f2f24" stroke="#34d399" stroke-width="1.5"/>
-            <text x="340" y="231" fill="#34d399" font-size="12" text-anchor="middle" font-weight="bold">6. 可观测 Trace &amp; 隐式反馈飞轮（复制=赞 / 重问=踩 / 手动修改=天然微调偏好对！）</text>
+            <rect x="20" y="10" width="640" height="32" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="340" y="31" fill="#e11d48" font-size="12" text-anchor="middle" font-weight="bold">1. 输入护栏 Input Guardrails（拦截 Prompt 注入 / 违禁词 / 脱敏手机号身份证 PII）</text>
+            <rect x="20" y="50" width="640" height="32" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+            <text x="340" y="71" fill="#d97706" font-size="12" text-anchor="middle" font-weight="bold">2. AI 网关 &amp; 路由 Router（限流 / 计费 / 降级 / 简单题走小模型省 70% 钱）</text>
+            <rect x="20" y="90" width="640" height="32" rx="8" fill="#eff6ff" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="340" y="111" fill="#0284c7" font-size="12" text-anchor="middle" font-weight="bold">3. 上下文增强 Context（RAG 混合检索 / 长期记忆 / Agent 工具调用）</text>
+            <rect x="20" y="130" width="640" height="32" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+            <text x="340" y="151" fill="#7c3aed" font-size="12" text-anchor="middle" font-weight="bold">4. 模型推理引擎 Inference（云 API / 自建 vLLM / SGLang PD 分离集群）</text>
+            <rect x="20" y="170" width="640" height="32" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="340" y="191" fill="#e11d48" font-size="12" text-anchor="middle" font-weight="bold">5. 输出护栏 Output Guardrails（校验 JSON / 查幻觉 / 拦违规 → 失败自动重试或兜底）</text>
+            <rect x="20" y="210" width="640" height="32" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+            <text x="340" y="231" fill="#059669" font-size="12" text-anchor="middle" font-weight="bold">6. 可观测 Trace &amp; 隐式反馈飞轮（复制=赞 / 重问=踩 / 手动修改=天然微调偏好对！）</text>
           </svg>
         </div>
         <div class="callout tip"><b>演进铁律</b>：绝不要第一天就把 6 层全堆满！正确顺序永远是：<b>先跑通简单 Prompt → 建评估集 → 加 RAG/护栏 → 流量大了再加路由和复杂 Agent</b>。</div>

@@ -4,8 +4,8 @@
   "description": "汇总《图解大模型》《AI Engineering》《AI Systems Performance Engineering》《AI Infra 全集》与飞书 Agent 实战笔记的手机离线复习 App",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b0f19",
-  "theme_color": "#0b0f19",
+  "background_color": "#f4f6fb",
+  "theme_color": "#f4f6fb",
   "orientation": "portrait",
   "icons": [
     {

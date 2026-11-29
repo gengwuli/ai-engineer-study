@@ -53,53 +53,53 @@ window.AI_MODULES.push({
         <h3>离线建库（准备开卷参考书）</h3>
         <div class="svg-box">
           <svg viewBox="0 0 680 120" xmlns="http://www.w3.org/2000/svg">
-            <rect x="10" y="26" width="116" height="58" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.6"/>
-            <text x="68" y="52" fill="#e2e8f0" font-size="11.5" text-anchor="middle" font-weight="bold">原始文档</text>
-            <text x="68" y="70" fill="#94a3b8" font-size="10" text-anchor="middle">PDF / MD / 表格</text>
-            <path d="M126 55 L154 55" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="10" y="26" width="116" height="58" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+            <text x="68" y="52" fill="#1e293b" font-size="11.5" text-anchor="middle" font-weight="bold">原始文档</text>
+            <text x="68" y="70" fill="#64748b" font-size="10" text-anchor="middle">PDF / MD / 表格</text>
+            <path d="M126 55 L154 55" stroke="#0284c7" stroke-width="2"/>
 
-            <rect x="154" y="26" width="136" height="58" rx="10" fill="#0f2942" stroke="#38bdf8" stroke-width="1.6"/>
-            <text x="222" y="52" fill="#38bdf8" font-size="11.5" text-anchor="middle" font-weight="bold">语义切片 Chunk</text>
-            <text x="222" y="70" fill="#cbd5e1" font-size="10" text-anchor="middle">500字 + 15% 重叠</text>
-            <path d="M290 55 L318 55" stroke="#a78bfa" stroke-width="2"/>
+            <rect x="154" y="26" width="136" height="58" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="1.6"/>
+            <text x="222" y="52" fill="#0284c7" font-size="11.5" text-anchor="middle" font-weight="bold">语义切片 Chunk</text>
+            <text x="222" y="70" fill="#334155" font-size="10" text-anchor="middle">500字 + 15% 重叠</text>
+            <path d="M290 55 L318 55" stroke="#7c3aed" stroke-width="2"/>
 
-            <rect x="318" y="26" width="144" height="58" rx="10" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
-            <text x="390" y="52" fill="#c4b5fd" font-size="11.5" text-anchor="middle" font-weight="bold">Embedding 向量化</text>
-            <text x="390" y="70" fill="#cbd5e1" font-size="10" text-anchor="middle">语义相近 → 坐标靠近</text>
-            <path d="M462 55 L490 55" stroke="#34d399" stroke-width="2"/>
+            <rect x="318" y="26" width="144" height="58" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+            <text x="390" y="52" fill="#7c3aed" font-size="11.5" text-anchor="middle" font-weight="bold">Embedding 向量化</text>
+            <text x="390" y="70" fill="#334155" font-size="10" text-anchor="middle">语义相近 → 坐标靠近</text>
+            <path d="M462 55 L490 55" stroke="#059669" stroke-width="2"/>
 
-            <rect x="490" y="20" width="178" height="70" rx="10" fill="#0f2f24" stroke="#34d399" stroke-width="2"/>
-            <text x="579" y="48" fill="#34d399" font-size="11.5" text-anchor="middle" font-weight="bold">双路索引入库</text>
-            <text x="579" y="70" fill="#e2e8f0" font-size="10" text-anchor="middle">向量库(HNSW) + 倒排(BM25)</text>
+            <rect x="490" y="20" width="178" height="70" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="579" y="48" fill="#059669" font-size="11.5" text-anchor="middle" font-weight="bold">双路索引入库</text>
+            <text x="579" y="70" fill="#1e293b" font-size="10" text-anchor="middle">向量库(HNSW) + 倒排(BM25)</text>
           </svg>
         </div>
 
         <h3>企业级混合检索 RAG 完整架构（彩色流程图）</h3>
         <div class="svg-box">
           <svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg">
-            <rect x="10" y="15" width="90" height="44" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="55" y="42" fill="#e2e8f0" font-size="12" text-anchor="middle" font-weight="bold">用户提问</text>
-            <path d="M100 37 L130 37" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-            <rect x="130" y="15" width="96" height="44" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
-            <text x="178" y="42" fill="#e2e8f0" font-size="12" text-anchor="middle" font-weight="bold">Query 改写</text>
-            <path d="M226 37 L256 37 L256 22 L276 22 M256 37 L256 85 L276 85" stroke="#94a3b8" stroke-width="1.8" fill="none"/>
-            <rect x="276" y="4" width="122" height="38" rx="8" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="337" y="27" fill="#38bdf8" font-size="11.5" text-anchor="middle" font-weight="bold">向量检索 (HNSW)</text>
-            <rect x="276" y="66" width="122" height="38" rx="8" fill="#0f2f24" stroke="#34d399" stroke-width="1.5"/>
-            <text x="337" y="89" fill="#34d399" font-size="11.5" text-anchor="middle" font-weight="bold">BM25 关键词检索</text>
-            <path d="M398 22 L422 22 L422 54 L442 54 M398 85 L422 85 L422 54" stroke="#94a3b8" stroke-width="1.8" fill="none"/>
-            <rect x="442" y="34" width="92" height="42" rx="8" fill="#2d2009" stroke="#fbbf24" stroke-width="1.5"/>
-            <text x="488" y="59" fill="#fbbf24" font-size="12" text-anchor="middle" font-weight="bold">RRF 融合</text>
-            <path d="M534 55 L560 55" stroke="#fbbf24" stroke-width="2"/>
-            <rect x="560" y="34" width="108" height="42" rx="8" fill="#2b1224" stroke="#fb7185" stroke-width="1.5"/>
-            <text x="614" y="59" fill="#fb7185" font-size="12" text-anchor="middle" font-weight="bold">Rerank Top-5</text>
-            <path d="M614 76 L614 140 L530 140" stroke="#fb7185" stroke-width="2" fill="none"/>
-            <rect x="330" y="120" width="200" height="44" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="430" y="147" fill="#e2e8f0" font-size="12" text-anchor="middle" font-weight="bold">拼装 Prompt + 强制引用约束</text>
-            <path d="M330 142 L240 142" stroke="#38bdf8" stroke-width="2"/>
-            <rect x="40" y="120" width="200" height="44" rx="8" fill="#0f2f24" stroke="#34d399" stroke-width="2"/>
-            <text x="140" y="147" fill="#34d399" font-size="12.5" text-anchor="middle" font-weight="bold">LLM 生成带来源引用的回答</text>
-            <text x="340" y="205" fill="#94a3b8" font-size="11" text-anchor="middle">✨ 向量 + BM25 并行跑(几十ms) → RRF 零参数合并 → Rerank 精排 Top-5 → 诚实拒答防幻觉</text>
+            <rect x="10" y="15" width="90" height="44" rx="8" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="55" y="42" fill="#1e293b" font-size="12" text-anchor="middle" font-weight="bold">用户提问</text>
+            <path d="M100 37 L130 37" stroke="#0284c7" stroke-width="2" marker-end="url(#arr)"/>
+            <rect x="130" y="15" width="96" height="44" rx="8" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+            <text x="178" y="42" fill="#1e293b" font-size="12" text-anchor="middle" font-weight="bold">Query 改写</text>
+            <path d="M226 37 L256 37 L256 22 L276 22 M256 37 L256 85 L276 85" stroke="#64748b" stroke-width="1.8" fill="none"/>
+            <rect x="276" y="4" width="122" height="38" rx="8" fill="#eff6ff" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="337" y="27" fill="#0284c7" font-size="11.5" text-anchor="middle" font-weight="bold">向量检索 (HNSW)</text>
+            <rect x="276" y="66" width="122" height="38" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+            <text x="337" y="89" fill="#059669" font-size="11.5" text-anchor="middle" font-weight="bold">BM25 关键词检索</text>
+            <path d="M398 22 L422 22 L422 54 L442 54 M398 85 L422 85 L422 54" stroke="#64748b" stroke-width="1.8" fill="none"/>
+            <rect x="442" y="34" width="92" height="42" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+            <text x="488" y="59" fill="#d97706" font-size="12" text-anchor="middle" font-weight="bold">RRF 融合</text>
+            <path d="M534 55 L560 55" stroke="#d97706" stroke-width="2"/>
+            <rect x="560" y="34" width="108" height="42" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="614" y="59" fill="#e11d48" font-size="12" text-anchor="middle" font-weight="bold">Rerank Top-5</text>
+            <path d="M614 76 L614 140 L530 140" stroke="#e11d48" stroke-width="2" fill="none"/>
+            <rect x="330" y="120" width="200" height="44" rx="8" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="430" y="147" fill="#1e293b" font-size="12" text-anchor="middle" font-weight="bold">拼装 Prompt + 强制引用约束</text>
+            <path d="M330 142 L240 142" stroke="#0284c7" stroke-width="2"/>
+            <rect x="40" y="120" width="200" height="44" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="140" y="147" fill="#059669" font-size="12.5" text-anchor="middle" font-weight="bold">LLM 生成带来源引用的回答</text>
+            <text x="340" y="205" fill="#64748b" font-size="11" text-anchor="middle">✨ 向量 + BM25 并行跑(几十ms) → RRF 零参数合并 → Rerank 精排 Top-5 → 诚实拒答防幻觉</text>
           </svg>
         </div>
 

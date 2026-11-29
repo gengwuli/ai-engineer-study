@@ -540,11 +540,21 @@ html, body {
 
 .svg-box {
   margin: 14px 0;
-  background: var(--code-bg);
+  background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 10px;
+  padding: 10px 10px 6px;
   overflow-x: auto;
+  cursor: zoom-in;
+  position: relative;
+}
+.svg-box::after {
+  content: "🔍 点击放大查看";
+  display: block;
+  text-align: right;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 4px;
 }
 .svg-box svg {
   width: 100%;
@@ -557,25 +567,49 @@ html, body {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(5, 8, 15, 0.94);
+  background: rgba(15, 23, 42, 0.88);
   display: none;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
+  padding: calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
 }
 .lightbox.open { display: flex; }
-.lightbox img {
-  max-width: 100%;
-  max-height: 85dvh;
-  border-radius: 8px;
-  background: #fff;
-  object-fit: contain;
+.lightbox-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
 }
-.lightbox-hint {
-  color: #cbd5e1;
-  font-size: 0.82rem;
-  margin-top: 10px;
+.lightbox-btn {
+  background: #ffffff;
+  color: #0f172a;
+  border: none;
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lightbox-stage {
+  flex: 1;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.lightbox-stage svg {
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+  display: block;
+  transition: min-width 0.2s ease;
+}
+.lightbox-stage.zoomed svg {
+  min-width: 1080px;
 }
 
 /* Interactive Mind Map Tree */

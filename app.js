@@ -1,7 +1,7 @@
 (function () {
-  const STORAGE_KEY = 'ai_engineer_study_state_v1';
+  const STORAGE_KEY = 'ai_engineer_study_state_v2';
   const defaultState = {
-    theme: 'dark',
+    theme: 'light',
     fontScale: 1,
     doneTopics: {},
     starredTopics: {},
@@ -12,8 +12,9 @@
 
   let state = { ...defaultState };
   try {
+    const prev = JSON.parse(localStorage.getItem('ai_engineer_study_state_v1') || '{}');
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    state = { ...defaultState, ...saved };
+    state = { ...defaultState, ...prev, ...saved, theme: saved.theme || 'light' };
   } catch (_) {}
 
   function saveState() {
@@ -196,18 +197,34 @@
     `;
   }
 
-  // Lightbox setup
+  // Lightbox setup (supports zooming crisp SVGs!)
   const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-  if (lightbox) {
-    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+  const lightboxStage = document.getElementById('lightboxStage');
+  const lbZoomBtn = document.getElementById('lbZoomBtn');
+  const lbCloseBtn = document.getElementById('lbCloseBtn');
+
+  if (lbCloseBtn && lightbox) {
+    lbCloseBtn.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+      if (lightboxStage) lightboxStage.classList.remove('zoomed');
+      if (lbZoomBtn) lbZoomBtn.textContent = '🔍 放大 1.6x';
+    });
+  }
+  if (lbZoomBtn && lightboxStage) {
+    lbZoomBtn.addEventListener('click', () => {
+      const z = lightboxStage.classList.toggle('zoomed');
+      lbZoomBtn.textContent = z ? '🔎 还原大小' : '🔍 放大 1.6x';
+    });
   }
 
   function bindArticleInteractions() {
-    appEl.querySelectorAll('.fig-box img').forEach((img) => {
-      img.addEventListener('click', () => {
-        if (lightbox && lightboxImg) {
-          lightboxImg.src = img.src;
+    appEl.querySelectorAll('.svg-box').forEach((box) => {
+      box.addEventListener('click', () => {
+        const svg = box.querySelector('svg');
+        if (svg && lightbox && lightboxStage) {
+          lightboxStage.innerHTML = svg.outerHTML;
+          lightboxStage.classList.remove('zoomed');
+          if (lbZoomBtn) lbZoomBtn.textContent = '🔍 放大 1.6x';
           lightbox.classList.add('open');
         }
       });

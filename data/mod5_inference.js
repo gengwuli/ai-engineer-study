@@ -45,25 +45,25 @@ window.AI_MODULES.push({
         <h3>1. PD 分离与 KV 感知路由架构（彩色 SVG）</h3>
         <div class="svg-box">
           <svg viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg">
-            <rect x="12" y="74" width="106" height="52" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
-            <text x="65" y="97" fill="#e2e8f0" font-size="11.5" text-anchor="middle" font-weight="bold">AI Gateway</text>
-            <text x="65" y="114" fill="#94a3b8" font-size="9.5" text-anchor="middle">KV-Cache 感知路由</text>
-            <path d="M118 100 L164 100" stroke="#38bdf8" stroke-width="2"/>
-            <rect x="164" y="24" width="190" height="150" rx="12" fill="#0f2942" stroke="#38bdf8" stroke-width="1.8"/>
-            <text x="259" y="50" fill="#38bdf8" font-size="13" text-anchor="middle" font-weight="bold">Prefill 节点池（吃算力）</text>
-            <text x="259" y="76" fill="#e2e8f0" font-size="10.5" text-anchor="middle">• 专算 32K 超长 Prompt</text>
-            <text x="259" y="98" fill="#e2e8f0" font-size="10.5" text-anchor="middle">• 命中 Prefix Cache 直接跳过</text>
-            <text x="259" y="120" fill="#e2e8f0" font-size="10.5" text-anchor="middle">• 算出第 1 个字 + 整段 KV Cache</text>
-            <text x="259" y="152" fill="#fbbf24" font-size="10.5" text-anchor="middle">保障极低 TTFT 首字延迟</text>
-            <path d="M354 100 L452 100" stroke="#fbbf24" stroke-width="2.5"/>
-            <text x="403" y="88" fill="#fbbf24" font-size="10.5" text-anchor="middle" font-weight="bold">RDMA / IB</text>
-            <text x="403" y="116" fill="#cbd5e1" font-size="9.5" text-anchor="middle">直传 KV Cache</text>
-            <rect x="452" y="24" width="214" height="150" rx="12" fill="#0f2f24" stroke="#34d399" stroke-width="1.8"/>
-            <text x="559" y="50" fill="#34d399" font-size="13" text-anchor="middle" font-weight="bold">Decode 节点池（吃带宽）</text>
-            <text x="559" y="76" fill="#e2e8f0" font-size="10.5" text-anchor="middle">• PagedAttention 0 碎片显存</text>
-            <text x="559" y="98" fill="#e2e8f0" font-size="10.5" text-anchor="middle">• Continuous Batching 逐词插队</text>
-            <text x="559" y="120" fill="#e2e8f0" font-size="10.5" text-anchor="middle">• INT4/FP8 量化 + 投机采样</text>
-            <text x="559" y="152" fill="#34d399" font-size="10.5" text-anchor="middle">保障 20ms 丝滑吐字，绝不卡顿！</text>
+            <rect x="12" y="74" width="106" height="52" rx="10" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="65" y="97" fill="#1e293b" font-size="11.5" text-anchor="middle" font-weight="bold">AI Gateway</text>
+            <text x="65" y="114" fill="#64748b" font-size="9.5" text-anchor="middle">KV-Cache 感知路由</text>
+            <path d="M118 100 L164 100" stroke="#0284c7" stroke-width="2"/>
+            <rect x="164" y="24" width="190" height="150" rx="12" fill="#eff6ff" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="259" y="50" fill="#0284c7" font-size="13" text-anchor="middle" font-weight="bold">Prefill 节点池（吃算力）</text>
+            <text x="259" y="76" fill="#1e293b" font-size="10.5" text-anchor="middle">• 专算 32K 超长 Prompt</text>
+            <text x="259" y="98" fill="#1e293b" font-size="10.5" text-anchor="middle">• 命中 Prefix Cache 直接跳过</text>
+            <text x="259" y="120" fill="#1e293b" font-size="10.5" text-anchor="middle">• 算出第 1 个字 + 整段 KV Cache</text>
+            <text x="259" y="152" fill="#d97706" font-size="10.5" text-anchor="middle">保障极低 TTFT 首字延迟</text>
+            <path d="M354 100 L452 100" stroke="#d97706" stroke-width="2.5"/>
+            <text x="403" y="88" fill="#d97706" font-size="10.5" text-anchor="middle" font-weight="bold">RDMA / IB</text>
+            <text x="403" y="116" fill="#334155" font-size="9.5" text-anchor="middle">直传 KV Cache</text>
+            <rect x="452" y="24" width="214" height="150" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+            <text x="559" y="50" fill="#059669" font-size="13" text-anchor="middle" font-weight="bold">Decode 节点池（吃带宽）</text>
+            <text x="559" y="76" fill="#1e293b" font-size="10.5" text-anchor="middle">• PagedAttention 0 碎片显存</text>
+            <text x="559" y="98" fill="#1e293b" font-size="10.5" text-anchor="middle">• Continuous Batching 逐词插队</text>
+            <text x="559" y="120" fill="#1e293b" font-size="10.5" text-anchor="middle">• INT4/FP8 量化 + 投机采样</text>
+            <text x="559" y="152" fill="#059669" font-size="10.5" text-anchor="middle">保障 20ms 丝滑吐字，绝不卡顿！</text>
           </svg>
         </div>
 

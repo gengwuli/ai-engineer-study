@@ -32,25 +32,25 @@ window.AI_MODULES.push({
 
         <div class="svg-box">
           <svg viewBox="0 0 680 165" xmlns="http://www.w3.org/2000/svg">
-            <rect x="10" y="20" width="198" height="125" rx="12" fill="#0f2942" stroke="#38bdf8" stroke-width="1.8"/>
-            <text x="109" y="46" fill="#38bdf8" font-size="12.5" text-anchor="middle" font-weight="bold">① 预训练 Pre-training</text>
-            <text x="109" y="70" fill="#e2e8f0" font-size="10.5" text-anchor="middle">万亿字无标注互联网文本</text>
-            <text x="109" y="92" fill="#cbd5e1" font-size="10" text-anchor="middle">任务：文字接龙猜下个词</text>
-            <text x="109" y="122" fill="#fbbf24" font-size="10.5" text-anchor="middle">→ 产出：基座模型(懂知识)</text>
-            <path d="M208 82 L240 82" stroke="#38bdf8" stroke-width="2.2"/>
+            <rect x="10" y="20" width="198" height="125" rx="12" fill="#eff6ff" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="109" y="46" fill="#0284c7" font-size="12.5" text-anchor="middle" font-weight="bold">① 预训练 Pre-training</text>
+            <text x="109" y="70" fill="#1e293b" font-size="10.5" text-anchor="middle">万亿字无标注互联网文本</text>
+            <text x="109" y="92" fill="#334155" font-size="10" text-anchor="middle">任务：文字接龙猜下个词</text>
+            <text x="109" y="122" fill="#d97706" font-size="10.5" text-anchor="middle">→ 产出：基座模型(懂知识)</text>
+            <path d="M208 82 L240 82" stroke="#0284c7" stroke-width="2.2"/>
 
-            <rect x="240" y="20" width="198" height="125" rx="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.8"/>
-            <text x="339" y="46" fill="#c4b5fd" font-size="12.5" text-anchor="middle" font-weight="bold">② 监督微调 SFT</text>
-            <text x="339" y="70" fill="#e2e8f0" font-size="10.5" text-anchor="middle">数万条高质量问答示范</text>
-            <text x="339" y="92" fill="#cbd5e1" font-size="10" text-anchor="middle">任务：照着标准答案模仿</text>
-            <text x="339" y="122" fill="#c4b5fd" font-size="10.5" text-anchor="middle">→ 产出：对话模型(保下限)</text>
-            <path d="M438 82 L470 82" stroke="#a78bfa" stroke-width="2.2"/>
+            <rect x="240" y="20" width="198" height="125" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+            <text x="339" y="46" fill="#7c3aed" font-size="12.5" text-anchor="middle" font-weight="bold">② 监督微调 SFT</text>
+            <text x="339" y="70" fill="#1e293b" font-size="10.5" text-anchor="middle">数万条高质量问答示范</text>
+            <text x="339" y="92" fill="#334155" font-size="10" text-anchor="middle">任务：照着标准答案模仿</text>
+            <text x="339" y="122" fill="#7c3aed" font-size="10.5" text-anchor="middle">→ 产出：对话模型(保下限)</text>
+            <path d="M438 82 L470 82" stroke="#7c3aed" stroke-width="2.2"/>
 
-            <rect x="470" y="20" width="198" height="125" rx="12" fill="#0f2f24" stroke="#34d399" stroke-width="2"/>
-            <text x="569" y="46" fill="#34d399" font-size="12.5" text-anchor="middle" font-weight="bold">③ 强化学习对齐 RL</text>
-            <text x="569" y="70" fill="#e2e8f0" font-size="10.5" text-anchor="middle">好/差偏好对 或 规则验算</text>
-            <text x="569" y="92" fill="#cbd5e1" font-size="10" text-anchor="middle">任务：靠奖惩试错探索</text>
-            <text x="569" y="122" fill="#34d399" font-size="10.5" text-anchor="middle">→ 产出：旗舰模型(拔上限)</text>
+            <rect x="470" y="20" width="198" height="125" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="569" y="46" fill="#059669" font-size="12.5" text-anchor="middle" font-weight="bold">③ 强化学习对齐 RL</text>
+            <text x="569" y="70" fill="#1e293b" font-size="10.5" text-anchor="middle">好/差偏好对 或 规则验算</text>
+            <text x="569" y="92" fill="#334155" font-size="10" text-anchor="middle">任务：靠奖惩试错探索</text>
+            <text x="569" y="122" fill="#059669" font-size="10.5" text-anchor="middle">→ 产出：旗舰模型(拔上限)</text>
           </svg>
         </div>
 
@@ -79,34 +79,34 @@ window.AI_MODULES.push({
 
         <div class="svg-box">
           <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
-            <rect x="14" y="72" width="84" height="52" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
-            <text x="56" y="102" fill="#e2e8f0" font-size="12" text-anchor="middle" font-weight="bold">输入 x</text>
-            <path d="M98 98 L140 52 M98 98 L140 144" stroke="#94a3b8" stroke-width="1.8"/>
+            <rect x="14" y="72" width="84" height="52" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            <text x="56" y="102" fill="#1e293b" font-size="12" text-anchor="middle" font-weight="bold">输入 x</text>
+            <path d="M98 98 L140 52 M98 98 L140 144" stroke="#64748b" stroke-width="1.8"/>
 
             <!-- Frozen W -->
-            <rect x="140" y="18" width="230" height="68" rx="10" fill="#0f2942" stroke="#38bdf8" stroke-width="1.8"/>
-            <text x="255" y="45" fill="#38bdf8" font-size="12" text-anchor="middle" font-weight="bold">❄️ 冻结原始大权重 W (d × d)</text>
-            <text x="255" y="68" fill="#cbd5e1" font-size="10" text-anchor="middle">QLoRA：把 W 压成 4-bit NF4 装进单卡！</text>
+            <rect x="140" y="18" width="230" height="68" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="255" y="45" fill="#0284c7" font-size="12" text-anchor="middle" font-weight="bold">❄️ 冻结原始大权重 W (d × d)</text>
+            <text x="255" y="68" fill="#334155" font-size="10" text-anchor="middle">QLoRA：把 W 压成 4-bit NF4 装进单卡！</text>
 
             <!-- Trainable A & B -->
-            <rect x="140" y="114" width="104" height="62" rx="9" fill="#2d2009" stroke="#fbbf24" stroke-width="2"/>
-            <text x="192" y="140" fill="#fbbf24" font-size="11.5" text-anchor="middle" font-weight="bold">🔥 矩阵 A</text>
-            <text x="192" y="160" fill="#e2e8f0" font-size="10" text-anchor="middle">(d × r, r=16)</text>
-            <path d="M244 145 L266 145" stroke="#fbbf24" stroke-width="2"/>
-            <rect x="266" y="114" width="104" height="62" rx="9" fill="#2d2009" stroke="#fbbf24" stroke-width="2"/>
-            <text x="318" y="140" fill="#fbbf24" font-size="11.5" text-anchor="middle" font-weight="bold">🔥 矩阵 B</text>
-            <text x="318" y="160" fill="#e2e8f0" font-size="10" text-anchor="middle">(r × d, 零初始化)</text>
+            <rect x="140" y="114" width="104" height="62" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="192" y="140" fill="#d97706" font-size="11.5" text-anchor="middle" font-weight="bold">🔥 矩阵 A</text>
+            <text x="192" y="160" fill="#1e293b" font-size="10" text-anchor="middle">(d × r, r=16)</text>
+            <path d="M244 145 L266 145" stroke="#d97706" stroke-width="2"/>
+            <rect x="266" y="114" width="104" height="62" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="318" y="140" fill="#d97706" font-size="11.5" text-anchor="middle" font-weight="bold">🔥 矩阵 B</text>
+            <text x="318" y="160" fill="#1e293b" font-size="10" text-anchor="middle">(r × d, 零初始化)</text>
 
-            <path d="M370 52 L426 98 M370 145 L426 98" stroke="#34d399" stroke-width="2"/>
-            <circle cx="442" cy="98" r="18" fill="#0f2f24" stroke="#34d399" stroke-width="2"/>
-            <text x="442" y="104" fill="#34d399" font-size="18" text-anchor="middle" font-weight="bold">+</text>
-            <path d="M460 98 L494 98" stroke="#34d399" stroke-width="2"/>
+            <path d="M370 52 L426 98 M370 145 L426 98" stroke="#059669" stroke-width="2"/>
+            <circle cx="442" cy="98" r="18" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="442" y="104" fill="#059669" font-size="18" text-anchor="middle" font-weight="bold">+</text>
+            <path d="M460 98 L494 98" stroke="#059669" stroke-width="2"/>
 
-            <rect x="494" y="48" width="174" height="100" rx="10" fill="#0f2f24" stroke="#34d399" stroke-width="2"/>
-            <text x="581" y="76" fill="#34d399" font-size="12" text-anchor="middle" font-weight="bold">输出 (W + B·A) x</text>
-            <text x="581" y="100" fill="#e2e8f0" font-size="10" text-anchor="middle">• 仅训 &lt;1% 参数，省显存防遗忘</text>
-            <text x="581" y="122" fill="#e2e8f0" font-size="10" text-anchor="middle">• 上线直接合并 W' = W + BA</text>
-            <text x="581" y="140" fill="#fbbf24" font-size="10" text-anchor="middle">✅ 推理零额外延迟！</text>
+            <rect x="494" y="48" width="174" height="100" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="581" y="76" fill="#059669" font-size="12" text-anchor="middle" font-weight="bold">输出 (W + B·A) x</text>
+            <text x="581" y="100" fill="#1e293b" font-size="10" text-anchor="middle">• 仅训 &lt;1% 参数，省显存防遗忘</text>
+            <text x="581" y="122" fill="#1e293b" font-size="10" text-anchor="middle">• 上线直接合并 W' = W + BA</text>
+            <text x="581" y="140" fill="#d97706" font-size="10" text-anchor="middle">✅ 推理零额外延迟！</text>
           </svg>
         </div>
 
@@ -130,27 +130,27 @@ window.AI_MODULES.push({
         <h3>1. DPO（直接偏好优化）：砍掉奖励模型！</h3>
         <div class="svg-box">
           <svg viewBox="0 0 680 175" xmlns="http://www.w3.org/2000/svg">
-            <rect x="12" y="42" width="150" height="90" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
-            <text x="87" y="68" fill="#e2e8f0" font-size="11.5" text-anchor="middle" font-weight="bold">偏好数据集</text>
-            <text x="87" y="92" fill="#34d399" font-size="10.5" text-anchor="middle">✅ 好回答 Chosen</text>
-            <text x="87" y="114" fill="#fb7185" font-size="10.5" text-anchor="middle">❌ 差回答 Rejected</text>
+            <rect x="12" y="42" width="150" height="90" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            <text x="87" y="68" fill="#1e293b" font-size="11.5" text-anchor="middle" font-weight="bold">偏好数据集</text>
+            <text x="87" y="92" fill="#059669" font-size="10.5" text-anchor="middle">✅ 好回答 Chosen</text>
+            <text x="87" y="114" fill="#e11d48" font-size="10.5" text-anchor="middle">❌ 差回答 Rejected</text>
 
-            <path d="M162 87 L206 46 M162 87 L206 128" stroke="#94a3b8" stroke-width="1.8"/>
+            <path d="M162 87 L206 46 M162 87 L206 128" stroke="#64748b" stroke-width="1.8"/>
 
-            <rect x="206" y="18" width="186" height="56" rx="10" fill="#2d2009" stroke="#fbbf24" stroke-width="2"/>
-            <text x="299" y="42" fill="#fbbf24" font-size="12" text-anchor="middle" font-weight="bold">🔥 可训练模型 π_θ</text>
-            <text x="299" y="62" fill="#cbd5e1" font-size="10" text-anchor="middle">算出 Chosen / Rejected 概率</text>
+            <rect x="206" y="18" width="186" height="56" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="299" y="42" fill="#d97706" font-size="12" text-anchor="middle" font-weight="bold">🔥 可训练模型 π_θ</text>
+            <text x="299" y="62" fill="#334155" font-size="10" text-anchor="middle">算出 Chosen / Rejected 概率</text>
 
-            <rect x="206" y="100" width="186" height="56" rx="10" fill="#0f2942" stroke="#38bdf8" stroke-width="1.8"/>
-            <text x="299" y="124" fill="#38bdf8" font-size="12" text-anchor="middle" font-weight="bold">❄️ 冻结参考模型 π_ref</text>
-            <text x="299" y="144" fill="#cbd5e1" font-size="10" text-anchor="middle">防止模型训偏/崩坏的锚点</text>
+            <rect x="206" y="100" width="186" height="56" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="299" y="124" fill="#0284c7" font-size="12" text-anchor="middle" font-weight="bold">❄️ 冻结参考模型 π_ref</text>
+            <text x="299" y="144" fill="#334155" font-size="10" text-anchor="middle">防止模型训偏/崩坏的锚点</text>
 
-            <path d="M392 46 L444 87 M392 128 L444 87" stroke="#34d399" stroke-width="2"/>
-            <rect x="444" y="34" width="224" height="106" rx="10" fill="#0f2f24" stroke="#34d399" stroke-width="2"/>
-            <text x="556" y="62" fill="#34d399" font-size="12" text-anchor="middle" font-weight="bold">DPO Loss 直接优化</text>
-            <text x="556" y="88" fill="#e2e8f0" font-size="10.5" text-anchor="middle">↑ 拉高好回答相对概率</text>
-            <text x="556" y="108" fill="#e2e8f0" font-size="10.5" text-anchor="middle">↓ 压低差回答相对概率</text>
-            <text x="556" y="130" fill="#fbbf24" font-size="10" text-anchor="middle">✅ 无需独立奖励模型，稳且省显存！</text>
+            <path d="M392 46 L444 87 M392 128 L444 87" stroke="#059669" stroke-width="2"/>
+            <rect x="444" y="34" width="224" height="106" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="556" y="62" fill="#059669" font-size="12" text-anchor="middle" font-weight="bold">DPO Loss 直接优化</text>
+            <text x="556" y="88" fill="#1e293b" font-size="10.5" text-anchor="middle">↑ 拉高好回答相对概率</text>
+            <text x="556" y="108" fill="#1e293b" font-size="10.5" text-anchor="middle">↓ 压低差回答相对概率</text>
+            <text x="556" y="130" fill="#d97706" font-size="10" text-anchor="middle">✅ 无需独立奖励模型，稳且省显存！</text>
           </svg>
         </div>
 
@@ -158,34 +158,34 @@ window.AI_MODULES.push({
         <div class="svg-box">
           <svg viewBox="0 0 680 215" xmlns="http://www.w3.org/2000/svg">
             <!-- Top: GRPO -->
-            <rect x="12" y="10" width="656" height="86" rx="10" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
-            <text x="340" y="32" fill="#c4b5fd" font-size="12" text-anchor="middle" font-weight="bold">GRPO 强化学习核心（砍掉 PPO Critic 价值网络，靠规则自动验算）</text>
-            <text x="340" y="56" fill="#e2e8f0" font-size="10.8" text-anchor="middle">数学/代码题 → 一次采样 G 个解法 [o₁, o₂, ..., o_G] → 规则/编译器自动判对错打分</text>
-            <text x="340" y="78" fill="#34d399" font-size="10.8" text-anchor="middle">高于组内平均分 → 强化！低于平均分 → 抑制！⇒ 模型自发涌现长思维链与自我反思（Aha Moment）</text>
+            <rect x="12" y="10" width="656" height="86" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+            <text x="340" y="32" fill="#7c3aed" font-size="12" text-anchor="middle" font-weight="bold">GRPO 强化学习核心（砍掉 PPO Critic 价值网络，靠规则自动验算）</text>
+            <text x="340" y="56" fill="#1e293b" font-size="10.8" text-anchor="middle">数学/代码题 → 一次采样 G 个解法 [o₁, o₂, ..., o_G] → 规则/编译器自动判对错打分</text>
+            <text x="340" y="78" fill="#059669" font-size="10.8" text-anchor="middle">高于组内平均分 → 强化！低于平均分 → 抑制！⇒ 模型自发涌现长思维链与自我反思（Aha Moment）</text>
 
             <!-- Bottom: 4 steps -->
-            <rect x="12" y="114" width="150" height="86" rx="10" fill="#0f2942" stroke="#38bdf8" stroke-width="1.6"/>
-            <text x="87" y="138" fill="#38bdf8" font-size="11.5" text-anchor="middle" font-weight="bold">① 冷启动 SFT</text>
-            <text x="87" y="160" fill="#cbd5e1" font-size="9.8" text-anchor="middle">少量优质长思考数据</text>
-            <text x="87" y="180" fill="#94a3b8" font-size="9.5" text-anchor="middle">解决可读性与乱码</text>
-            <path d="M162 157 L180 157" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="12" y="114" width="150" height="86" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="1.6"/>
+            <text x="87" y="138" fill="#0284c7" font-size="11.5" text-anchor="middle" font-weight="bold">① 冷启动 SFT</text>
+            <text x="87" y="160" fill="#334155" font-size="9.8" text-anchor="middle">少量优质长思考数据</text>
+            <text x="87" y="180" fill="#64748b" font-size="9.5" text-anchor="middle">解决可读性与乱码</text>
+            <path d="M162 157 L180 157" stroke="#0284c7" stroke-width="2"/>
 
-            <rect x="180" y="114" width="150" height="86" rx="10" fill="#2d2009" stroke="#fbbf24" stroke-width="1.6"/>
-            <text x="255" y="138" fill="#fbbf24" font-size="11.5" text-anchor="middle" font-weight="bold">② 推理导向 RL</text>
-            <text x="255" y="160" fill="#cbd5e1" font-size="9.8" text-anchor="middle">数学/代码大规模 GRPO</text>
-            <text x="255" y="180" fill="#94a3b8" font-size="9.5" text-anchor="middle">得到高智商临时模型</text>
-            <path d="M330 157 L348 157" stroke="#fbbf24" stroke-width="2"/>
+            <rect x="180" y="114" width="150" height="86" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+            <text x="255" y="138" fill="#d97706" font-size="11.5" text-anchor="middle" font-weight="bold">② 推理导向 RL</text>
+            <text x="255" y="160" fill="#334155" font-size="9.8" text-anchor="middle">数学/代码大规模 GRPO</text>
+            <text x="255" y="180" fill="#64748b" font-size="9.5" text-anchor="middle">得到高智商临时模型</text>
+            <path d="M330 157 L348 157" stroke="#d97706" stroke-width="2"/>
 
-            <rect x="348" y="114" width="150" height="86" rx="10" fill="#2b1224" stroke="#fb7185" stroke-width="1.6"/>
-            <text x="423" y="138" fill="#fb7185" font-size="11.5" text-anchor="middle" font-weight="bold">③ 造数据 + SFT</text>
-            <text x="423" y="160" fill="#cbd5e1" font-size="9.8" text-anchor="middle">临时模型生成推理数据</text>
-            <text x="423" y="180" fill="#94a3b8" font-size="9.5" text-anchor="middle">+ 通用写作/翻译数据</text>
-            <path d="M498 157 L516 157" stroke="#fb7185" stroke-width="2"/>
+            <rect x="348" y="114" width="150" height="86" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.6"/>
+            <text x="423" y="138" fill="#e11d48" font-size="11.5" text-anchor="middle" font-weight="bold">③ 造数据 + SFT</text>
+            <text x="423" y="160" fill="#334155" font-size="9.8" text-anchor="middle">临时模型生成推理数据</text>
+            <text x="423" y="180" fill="#64748b" font-size="9.5" text-anchor="middle">+ 通用写作/翻译数据</text>
+            <path d="M498 157 L516 157" stroke="#e11d48" stroke-width="2"/>
 
-            <rect x="516" y="114" width="152" height="86" rx="10" fill="#0f2f24" stroke="#34d399" stroke-width="2"/>
-            <text x="592" y="138" fill="#34d399" font-size="11.5" text-anchor="middle" font-weight="bold">④ 全场景通用 RL</text>
-            <text x="592" y="160" fill="#cbd5e1" font-size="9.8" text-anchor="middle">规则奖励 + 人类偏好</text>
-            <text x="592" y="180" fill="#34d399" font-size="10" text-anchor="middle" font-weight="bold">⇒ 最终 DeepSeek-R1</text>
+            <rect x="516" y="114" width="152" height="86" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="592" y="138" fill="#059669" font-size="11.5" text-anchor="middle" font-weight="bold">④ 全场景通用 RL</text>
+            <text x="592" y="160" fill="#334155" font-size="9.8" text-anchor="middle">规则奖励 + 人类偏好</text>
+            <text x="592" y="180" fill="#059669" font-size="10" text-anchor="middle" font-weight="bold">⇒ 最终 DeepSeek-R1</text>
           </svg>
         </div>
       `
