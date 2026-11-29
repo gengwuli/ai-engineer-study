@@ -1,0 +1,17 @@
+{
+  "name": "AI 工程师随身宝典",
+  "short_name": "AI宝典",
+  "description": "汇总《图解大模型》《AI Engineering》《AI Systems Performance Engineering》《AI Infra 全集》与飞书 Agent 实战笔记的手机离线复习 App",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#0b0f19",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%231e293b'/%3E%3Ctext x='96' y='120' font-size='88' text-anchor='middle' fill='%2338bdf8' font-family='sans-serif' font-weight='bold'%3EAI%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

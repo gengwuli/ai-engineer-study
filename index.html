@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AI宝典" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>AI 工程师随身宝典</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-title">
+        <span>⚡</span>
+        <span id="headerTitle">AI 工程师随身宝典</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="fontBtn" title="调节字号">A±</button>
+        <button class="icon-btn" id="themeBtn" title="切换深浅模式">🌙</button>
+      </div>
+    </header>
+
+    <main class="content" id="app"></main>
+
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button class="nav-item active" data-tab="learn"><span class="nav-ic">📚</span><span>知识库</span></button>
+        <button class="nav-item" data-tab="quiz"><span class="nav-ic">🃏</span><span>面试刷题</span></button>
+        <button class="nav-item" data-tab="search"><span class="nav-ic">🔍</span><span>全局秒搜</span></button>
+        <button class="nav-item" data-tab="profile"><span class="nav-ic">⭐</span><span>进度收藏</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="大图预览" />
+    <div class="lightbox-hint">点击任意处关闭高清大图</div>
+  </div>
+
+  <!-- 全部知识模块（纯本地离线加载） -->
+  <script>window.AI_MODULES = [];</script>
+  <script src="./data/mod1_transformer.js"></script>
+  <script src="./data/mod2_training.js"></script>
+  <script src="./data/mod3_rag.js"></script>
+  <script src="./data/mod4_agent.js"></script>
+  <script src="./data/mod5_inference.js"></script>
+  <script src="./data/mod6_infra_prod.js"></script>
+  <script src="./data/mod7_roadmap.js"></script>
+  <script src="./data/flashcards.js"></script>
+  <script src="./data/interview200.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
