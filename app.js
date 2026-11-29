@@ -621,9 +621,18 @@
     });
   }
 
-  // Register Service Worker for offline PWA
+  // Register Service Worker and auto-reload once if updated
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=5').then((reg) => {
+      reg.update().catch(() => {});
+    }).catch(() => {});
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!reloaded) {
+        reloaded = true;
+        location.reload();
+      }
+    });
   }
 
   render();
