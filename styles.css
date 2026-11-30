@@ -716,3 +716,45 @@ html, body {
   margin-bottom: 4px;
 }
 
+.mode-bar {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0 6px;
+  background: var(--surface-2);
+  padding: 4px;
+  border-radius: 10px;
+}
+.mode-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 7px 8px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mode-btn.active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.deep-section {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--border);
+}
+.deep-badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-bottom: 8px;
+}
+
+

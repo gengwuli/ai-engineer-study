@@ -25,6 +25,7 @@
   let currentTab = 'learn';
   let activeModuleId = null;
   let activeTopicId = null;
+  let readMode = 'full'; // 'full' | 'quick'
   let quizMode = 'flashcards'; // 'flashcards' | 'q200'
   let fcCategory = '全部';
   let fcIndex = 0;
@@ -298,6 +299,21 @@
     const prev = idx > 0 ? mod.topics[idx - 1] : null;
     const next = idx < mod.topics.length - 1 ? mod.topics[idx + 1] : null;
 
+    const hasDeep = !!topic.deepHtml;
+    const modeSwitchHtml = hasDeep ? `
+      <div class="mode-bar">
+        <button class="mode-btn ${readMode === 'full' ? 'active' : ''}" id="modeFull">🔬 完整精读（速通 + 深度推导）</button>
+        <button class="mode-btn ${readMode === 'quick' ? 'active' : ''}" id="modeQuick">⚡ 仅看 3 分钟速通</button>
+      </div>
+    ` : '';
+
+    const deepBlockHtml = (hasDeep && readMode === 'full') ? `
+      <div class="deep-section">
+        <div class="deep-badge">🔬 深度精讲 · 底层原理 / 推导 / 实战代码 / 避坑</div>
+        ${topic.deepHtml}
+      </div>
+    ` : (hasDeep ? `<button class="pill-btn" id="expandDeepBtn" style="margin-top:14px;width:100%;background:var(--accent-soft);border-color:var(--accent);color:var(--accent);">🔬 展开本节深度精讲（公式推导 + 代码 + 工程避坑）</button>` : '');
+
     appEl.innerHTML = `
       <div class="back-bar">
         <button class="back-btn" id="backMod">← ${escapeHtml(mod.title)}</button>
@@ -305,13 +321,14 @@
       <article class="article-card">
         <div class="article-header">
           <h2 class="article-title">${escapeHtml(topic.title)}</h2>
-          <div class="article-source">来源：${escapeHtml(topic.source || '综合整理')} · 预计阅读 ${topic.readMin || 4} 分钟</div>
+          <div class="article-source">主题域：${escapeHtml(topic.source || 'AI 工程核心')} · 预计精读 ${topic.readMin || 6} 分钟</div>
           <div class="article-actions">
             <button class="pill-btn ${done ? 'active-done' : ''}" id="toggleDone">${done ? '✅ 已掌握' : '⬜ 标记已掌握'}</button>
             <button class="pill-btn ${starred ? 'active-star' : ''}" id="toggleStar">${starred ? '⭐ 已收藏重点' : '☆ 收藏复习'}</button>
           </div>
+          ${modeSwitchHtml}
         </div>
-        <div class="article-body">${topic.html}</div>
+        <div class="article-body">${topic.html}${deepBlockHtml}</div>
       </article>
       <div class="nav-footer">
         ${prev ? `<button class="pill-btn" id="prevBtn">← 上一节</button>` : '<div style="flex:1"></div>'}
@@ -323,6 +340,15 @@
       activeTopicId = null;
       render();
     });
+    if (document.getElementById('modeFull')) {
+      document.getElementById('modeFull').addEventListener('click', () => { readMode = 'full'; render(); });
+    }
+    if (document.getElementById('modeQuick')) {
+      document.getElementById('modeQuick').addEventListener('click', () => { readMode = 'quick'; render(); });
+    }
+    if (document.getElementById('expandDeepBtn')) {
+      document.getElementById('expandDeepBtn').addEventListener('click', () => { readMode = 'full'; render(); });
+    }
     bindArticleInteractions();
     document.getElementById('toggleDone').addEventListener('click', () => {
       state.doneTopics[topic.id] = !state.doneTopics[topic.id];
@@ -500,7 +526,7 @@
 
       const hits = [];
       getAllTopics().forEach((t) => {
-        const plain = (t.title + ' ' + (t.subtitle || '') + ' ' + t.html.replace(/<[^>]+>/g, ' '));
+        const plain = (t.title + ' ' + (t.subtitle || '') + ' ' + (t.html + ' ' + (t.deepHtml || '')).replace(/<[^>]+>/g, ' '));
         const pos = plain.toLowerCase().indexOf(kw);
         if (pos !== -1) {
           const snippet = plain.slice(Math.max(0, pos - 30), pos + 90);
@@ -640,7 +666,7 @@
 
   // Register Service Worker and auto-reload once if updated
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js?v=5').then((reg) => {
+    navigator.serviceWorker.register('./sw.js?v=7').then((reg) => {
       reg.update().catch(() => {});
     }).catch(() => {});
     let reloaded = false;
