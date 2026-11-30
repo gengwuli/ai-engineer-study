@@ -84,6 +84,17 @@ x_dequant = (q - zero_point) * scale</pre>
   });
 
   // ===== 模块 6 深度精讲 + 新增高性能网络/Ring AllReduce + GPU 调度/可观测 + 多模态专题 =====
+  attachDeep('m6_t1', `
+    <h3>LLM-as-a-Judge 评分 Prompt 工程模板（防偏见版）</h3>
+    <pre>【评分细则 Rubric（仅二分类 Pass / Fail）】
+- Pass：回答完全忠实于给定参考文档，直接回答了用户问题，无虚构数字或条款。
+- Fail：出现任何文档未提及的编造信息、答非所问、或过度冗余超过 300 字。
+
+请严格按 JSON 输出：
+{"reasoning": "先逐条核对事实依据...", "verdict": "Pass" 或 "Fail"}</pre>
+    <p><b>校准指标</b>：抽 50 条样本让人和 AI 裁判同时打分，计算 <b>Cohen's Kappa 一致率</b>，达到 <b>0.80+</b> 才说明这个 AI 裁判可信，可以接入 CI/CD 自动拦截退化版本！</p>
+  `);
+
   addTopic('mod6', {
     id: 'm6_t5',
     title: '深度精讲：高性能网络（bps 换算、RoCE 无损与 Ring AllReduce 算法）',

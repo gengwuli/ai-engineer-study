@@ -257,11 +257,12 @@
     mod.topics.forEach((t, idx) => {
       const done = !!state.doneTopics[t.id];
       const starred = !!state.starredTopics[t.id];
+      const hasDeep = !!t.deepHtml;
       html += `
         <div class="topic-item ${done ? 'done' : ''}" data-topic="${t.id}">
           <div>
             <div class="topic-item-title">${idx + 1}. ${escapeHtml(t.title)}</div>
-            <div class="topic-item-sub">${escapeHtml(t.subtitle || '')} · 约 ${t.readMin || 5} 分钟</div>
+            <div class="topic-item-sub">${escapeHtml(t.subtitle || '')} · 约 ${t.readMin || 5} 分钟 ${hasDeep ? '· <b style="color:var(--accent);">🔬 含精读</b>' : ''}</div>
           </div>
           <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
             ${starred ? '<span>⭐</span>' : ''}
@@ -666,7 +667,7 @@
 
   // Register Service Worker and auto-reload once if updated
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js?v=7').then((reg) => {
+    navigator.serviceWorker.register('./sw.js?v=8').then((reg) => {
       reg.update().catch(() => {});
     }).catch(() => {});
     let reloaded = false;
