@@ -1,5 +1,5 @@
 // v5: Network-first + auto purge all old caches immediately
-const CACHE_NAME = 'ai-engineer-study-v8';
+const CACHE_NAME = 'ai-engineer-study-v9';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();

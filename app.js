@@ -667,7 +667,7 @@
 
   // Register Service Worker and auto-reload once if updated
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js?v=8').then((reg) => {
+    navigator.serviceWorker.register('./sw.js?v=9').then((reg) => {
       reg.update().catch(() => {});
     }).catch(() => {});
     let reloaded = false;
